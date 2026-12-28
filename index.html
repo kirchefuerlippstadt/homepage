@@ -50,7 +50,7 @@ section{position:relative}
 .t-unter{--b:url(titel/unterstuetzen.png);--r:2555/300;--h:38px}
 
 /* Eigene Ebenen, sonst lässt Safari beim Scrollen Streifen der Knopfränder stehen */
-#start .mitte,.runter{will-change:transform,opacity;backface-visibility:hidden}
+#start .mitte{will-change:transform,opacity;backface-visibility:hidden}
 /* Beim Aufruf zeichnet sich das Zeichen Linie für Linie, nach 1 Sekunde folgen Name und Knöpfe */
 #start h1{position:relative}
 .bau{display:none;position:absolute;inset:0;width:100%;height:100%;filter:brightness(0) invert(1)}
@@ -58,7 +58,6 @@ section{position:relative}
 .intro .bau path{stroke-dasharray:1 2;stroke-dashoffset:1;animation:zeichnen var(--t,.85s) var(--d,0s) cubic-bezier(.45,0,.25,1) both paused}
 .intro #start h1 img{clip-path:inset(69% 0 0 0);animation:kommen .7s 1s ease-out both paused}
 .intro .wahl{animation:kommen .7s 1.15s ease-out both paused}
-.intro .runter svg{animation:kommen .7s 1.4s ease-out both paused}
 .intro.los *{animation-play-state:running!important}
 @keyframes zeichnen{to{stroke-dashoffset:0}}
 @keyframes kommen{from{opacity:0;translate:0 14px}}
@@ -75,9 +74,7 @@ main>.hell:not(#gottesdienst),#gottesdienst h2,.info{will-change:transform;backg
 .wahl .knopf{min-height:52px;min-width:200px;padding:11px 26px;border:1.5px solid var(--creme);color:var(--creme);font-weight:600;line-height:1.3}
 .wahl .hellk{background:var(--creme);color:var(--anthrazit)}
 @media(max-width:600px){.wahl{flex-direction:column}#start .mitte{top:5.5vh;top:5.5svh}}
-.start-weg .mitte,.start-weg .runter{visibility:hidden}
-.runter{position:absolute;z-index:1;left:50%;bottom:22px;width:48px;height:48px;margin-left:-24px;display:grid;place-items:center;color:var(--creme);}
-.runter svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.start-weg .mitte{visibility:hidden}
 
 .kopf{position:fixed;z-index:9;top:0;left:0;right:0;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--hellbraun);transition:transform .42s var(--ease),opacity .3s,visibility .42s}
 .js .kopf:not(.da){transform:translateY(-100%);opacity:0;visibility:hidden}
@@ -263,7 +260,6 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:4
     </g></mask><image href="img/logo.png" width="694" height="724" mask="url(#linien)"/></svg></h1>
     <div class="wahl"><a class="knopf hellk" href="https://besuch.kirchefuerlippstadt.de/" target="_blank" rel="noopener">Erstbesuch planen</a><a class="knopf" href="#vision">Über uns</a></div>
   </div>
-  <a class="runter" href="#vision" aria-label="Weiter zur Vision"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></a>
 </section>
 
 <section id="vision" class="hell">
@@ -383,7 +379,7 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:4
 // Aufbau des Logos: startet, sobald das Bild da ist, danach steht wieder das einfache Logo
 if(root.classList.contains("intro")){const b=document.querySelector("#start h1 img"),los=()=>root.classList.add("los"),fertig=()=>root.classList.remove("intro","los");
  Promise.race([b.decode().catch(()=>{}),new Promise(r=>setTimeout(r,2000))]).then(()=>requestAnimationFrame(los));
- document.querySelector(".runter svg").addEventListener("animationend",fertig);setTimeout(fertig,5000)}
+ document.querySelector("#start .wahl").addEventListener("animationend",fertig);setTimeout(fertig,5000)}
 // Alle Fotos laden sofort im Hintergrund und werden vorab entpackt, damit beim Scrollen nichts nachkommt
 addEventListener("load",()=>document.querySelectorAll("main img").forEach(b=>b.decode().catch(()=>{})));
 // Menü auf dem Handy
@@ -410,9 +406,9 @@ document.querySelectorAll('a[href="#vision"],a[href="#unterstuetzen"]').forEach(
 }));
 // Beim Scrollen: Logo blendet aus, Kopf mit Menü kommt
 // Logo und Knöpfe steigen mit (0,4 des Scrollwegs) und sind ganz weg, bevor die nächste Seite sie erreicht
-const mitte=document.querySelector("#start .mitte"),pfeil=document.querySelector(".runter");let ende=1;
+const mitte=document.querySelector("#start .mitte");let ende=1;
 const messen=()=>{const frei=$("start").offsetHeight-mitte.offsetTop-mitte.offsetHeight;ende=Math.max(60,Math.min(innerHeight*.45,frei/(ruhig.matches?1:.6)*.9))};
-const lauf=()=>{const h=innerHeight,y=Math.min(ende,Math.max(0,scrollY)),v=y/ende;mitte.style.opacity=1-v;pfeil.style.opacity=Math.max(0,1-v*2.5);if(!ruhig.matches){mitte.style.transform=`translate3d(0,${Math.round(-.4*y)}px,0) scale(${1-v*.12})`;pfeil.style.transform=`translate3d(0,${Math.round(-y)}px,0)`}$("start").classList.toggle("start-weg",v===1);const da=scrollY>h*.4;if(!da)menue(false);kopf.classList.toggle("da",da)};
+const lauf=()=>{const h=innerHeight,y=Math.min(ende,Math.max(0,scrollY)),v=y/ende;mitte.style.opacity=1-v;if(!ruhig.matches){mitte.style.transform=`translate3d(0,${Math.round(-.4*y)}px,0) scale(${1-v*.12})`}$("start").classList.toggle("start-weg",v===1);const da=scrollY>h*.4;if(!da)menue(false);kopf.classList.toggle("da",da)};
 let n=0;const an=()=>{if(!n)n=requestAnimationFrame(()=>{n=0;lauf()})};
 addEventListener("scroll",an,{passive:true});new ResizeObserver(()=>{messen();an()}).observe(mitte);addEventListener("resize",()=>{messen();an()});messen();lauf();
 // Aufklapper: Der Platz ist sofort da, alles darunter gleitet nur per transform an seine Stelle.
