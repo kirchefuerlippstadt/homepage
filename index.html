@@ -64,7 +64,8 @@ section{position:relative}
 /* Titelbild steht fest, die Seite schiebt sich darüber; lauf() im Skript blendet den Inhalt beim Scrollen aus */
 #start{position:sticky;top:0;z-index:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
 main>section:not(#start){z-index:1;background-color:var(--anthrazit)}main>section.hell:not(#start){background-color:var(--bg)}
-#start .foto{object-position:79% 50%}
+/* Hochkant: linker Teil des Fotos, etwas größer, damit das lachende Gesicht über dem Logo frei bleibt */
+#start .foto{inset:auto 0 0;height:118%;object-position:7% 50%}
 #start::after{content:"";position:absolute;inset:0;background:var(--anthrazit);opacity:.45}
 #start .mitte{position:relative;z-index:1;display:grid;justify-items:center;gap:clamp(24px,4.5vh,44px);padding:0 24px;}
 .wahl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
@@ -217,7 +218,7 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:4
   .spende{font-size:max(14px,calc(var(--u)*1.4));margin-top:calc(var(--u)*5);padding:.7em 1.9em}
 
 }
-@media(min-aspect-ratio:1/1){#start .foto{object-position:50% 50%}}
+@media(min-aspect-ratio:1/1){#start .foto{height:100%;object-position:50% 50%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 </style>
