@@ -40,13 +40,13 @@ section{position:relative}
 .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .inhalt{padding:64px 24px}
 /* Titel als Bild (Hatton Semibold aus Canva), Farbe kommt aus der Seite, echter Text bleibt im HTML */
-.t{display:block;height:var(--h);aspect-ratio:var(--r);max-width:100%;overflow:hidden;white-space:nowrap;text-indent:101%;background:currentColor;-webkit-mask:var(--b) 0 50%/contain no-repeat;mask:var(--b) 0 50%/contain no-repeat;forced-color-adjust:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.t-jupp{--b:url(titel/jupp.png);--r:2230/120;--h:19px;margin:0 auto;color:var(--ac)}
-.t-steps{--b:url(titel/steps.png);--r:1208/300;--h:52px;margin:0 auto}
-.t-vision{--b:url(titel/vision.png);--r:1330/300;--h:48px}
-.t-werte{--b:url(titel/werte.png);--r:1495/300;--h:48px}
-.t-connect{--b:url(titel/connect.png);--r:2022/300;--h:38px}
-.t-unter{--b:url(titel/unterstuetzen.png);--r:2525/300;--h:38px}
+.t{display:block;height:var(--h);margin-left:calc(var(--h)*-.05);aspect-ratio:var(--r);max-width:100%;overflow:hidden;white-space:nowrap;text-indent:101%;background:currentColor;-webkit-mask:var(--b) 0 0/100% 100% no-repeat;mask:var(--b) 0 0/100% 100% no-repeat;forced-color-adjust:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.t-jupp{--b:url(titel/jupp.png);--r:2254/120;--h:19px;margin:0 auto;color:var(--ac)}
+.t-steps{--b:url(titel/steps.png);--r:1238/300;--h:52px;margin:0 auto}
+.t-vision{--b:url(titel/vision.png);--r:1360/300;--h:48px}
+.t-werte{--b:url(titel/werte.png);--r:1525/300;--h:48px}
+.t-connect{--b:url(titel/connect.png);--r:2052/300;--h:38px}
+.t-unter{--b:url(titel/unterstuetzen.png);--r:2555/300;--h:38px}
 
 /* Eigene Ebenen, sonst lässt Safari beim Scrollen Streifen der Knopfränder stehen */
 #start .mitte,.runter{will-change:transform,opacity;backface-visibility:hidden}
@@ -136,7 +136,8 @@ summary{display:flex;align-items:center;justify-content:space-between;gap:16px;m
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border-right:2px solid var(--pfeil,currentColor);border-bottom:2px solid var(--pfeil,currentColor);transform:translateY(-3px) rotate(45deg);transition:transform .42s var(--ease)}
 details[open]:not(.zu)>summary::after{transform:translateY(3px) rotate(-135deg)}
-.g{display:block;height:calc(var(--k)*1.27);aspect-ratio:var(--r);overflow:hidden;white-space:nowrap;text-indent:101%;background:currentColor;-webkit-mask:var(--b) 0 50%/contain no-repeat;mask:var(--b) 0 50%/contain no-repeat;forced-color-adjust:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* Die Bilder haben links und rechts Luft, weil Safari Maskengrößen auf ganze Pixel rundet; margin gleicht sie aus */
+.g{display:block;height:calc(var(--k)*1.27);margin-left:calc(var(--k)*-.149);aspect-ratio:var(--r);overflow:hidden;white-space:nowrap;text-indent:101%;background:currentColor;-webkit-mask:var(--b) 0 0/100% 100% no-repeat;mask:var(--b) 0 0/100% 100% no-repeat;forced-color-adjust:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .klapp div{padding:2px 28px 20px 0}
 
 #thomas .inhalt{display:grid;gap:32px}
@@ -251,7 +252,7 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:4
     <h2><span class="t t-vision">Vision</span></h2>
     <p class="gross">Wir sind eine <b>Kirche</b>, in der <b>Menschen</b> am Puls der Zeit Erfüllung in ihrer <b>Berufung</b> erleben!</p>
     <div class="klapp">
-      <details><summary><span class="g" style="--b:url(titel/damit.png);--r:1406/102">Was meinen wir damit?</span></summary><div><p>Wir glauben, dass jeder dazu berufen ist, gesunde Beziehungen zu pflegen - zu Gott, Mitmenschen und sich selbst.</p><p>Wir glauben, dass jeder dazu berufen ist, das eigene Potenzial zu entfalten, um positiven Einfluss auszuüben.</p></div></details>
+      <details><summary><span class="g" style="--b:url(titel/damit.png);--r:1430/102">Was meinen wir damit?</span></summary><div><p>Wir glauben, dass jeder dazu berufen ist, gesunde Beziehungen zu pflegen - zu Gott, Mitmenschen und sich selbst.</p><p>Wir glauben, dass jeder dazu berufen ist, das eigene Potenzial zu entfalten, um positiven Einfluss auszuüben.</p></div></details>
       <hr>
     </div>
   </div>
@@ -262,12 +263,12 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:4
   <div class="inhalt">
     <h2><span class="t t-werte">Werte</span></h2>
     <div class="klapp">
-      <details><summary><span class="g" style="--b:url(titel/liebe.png);--r:1228/102">Wertschätzende Liebe</span></summary><div><p>Wir begegnen jedem mit bedingungsloser Annahme und pflegen aufwertende Beziehungen.</p></div></details>
-      <details><summary><span class="g" style="--b:url(titel/glaube.png);--r:1172/102">Authentischer Glaube</span></summary><div><p>Wir wachsen in der Beziehung zu Gott und gehen offen und ehrlich mit einhergehenden Herausforderungen um.</p></div></details>
-      <details><summary><span class="g" style="--b:url(titel/freude.png);--r:1095/102">Ansteckende Freude</span></summary><div><p>Wir sind von Gott begeistert, haben gemeinsam Spaß und feiern das Leben in allen Umständen.</p></div></details>
-      <details><summary><span class="g" style="--b:url(titel/hingabe.png);--r:1432/102">Leidenschaftliche Hingabe</span></summary><div><p>Wir entfalten unsere Gaben und geben unser Bestes um mit Exzellenz zu dienen.</p></div></details>
-      <details><summary><span class="g" style="--b:url(titel/fortschritt.png);--r:1529/102">Kontinuierlicher Fortschritt</span></summary><div><p>Wir lernen immer mehr dazu und setzen neu Erlerntes innovativ und effektiv um.</p></div></details>
-      <details><summary><span class="g" style="--b:url(titel/zuhause.png);--r:1124/102">Einladendes Zuhause</span></summary><div><p>Wir heißen Gäste willkommen und stellen ihr Wohl über unsere eigenen Vorlieben.</p></div></details>
+      <details><summary><span class="g" style="--b:url(titel/liebe.png);--r:1252/102">Wertschätzende Liebe</span></summary><div><p>Wir begegnen jedem mit bedingungsloser Annahme und pflegen aufwertende Beziehungen.</p></div></details>
+      <details><summary><span class="g" style="--b:url(titel/glaube.png);--r:1196/102">Authentischer Glaube</span></summary><div><p>Wir wachsen in der Beziehung zu Gott und gehen offen und ehrlich mit einhergehenden Herausforderungen um.</p></div></details>
+      <details><summary><span class="g" style="--b:url(titel/freude.png);--r:1119/102">Ansteckende Freude</span></summary><div><p>Wir sind von Gott begeistert, haben gemeinsam Spaß und feiern das Leben in allen Umständen.</p></div></details>
+      <details><summary><span class="g" style="--b:url(titel/hingabe.png);--r:1456/102">Leidenschaftliche Hingabe</span></summary><div><p>Wir entfalten unsere Gaben und geben unser Bestes um mit Exzellenz zu dienen.</p></div></details>
+      <details><summary><span class="g" style="--b:url(titel/fortschritt.png);--r:1553/102">Kontinuierlicher Fortschritt</span></summary><div><p>Wir lernen immer mehr dazu und setzen neu Erlerntes innovativ und effektiv um.</p></div></details>
+      <details><summary><span class="g" style="--b:url(titel/zuhause.png);--r:1148/102">Einladendes Zuhause</span></summary><div><p>Wir heißen Gäste willkommen und stellen ihr Wohl über unsere eigenen Vorlieben.</p></div></details>
       <hr>
     </div>
   </div>
