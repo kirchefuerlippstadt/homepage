@@ -170,12 +170,13 @@ figure{margin:0}
 .cp:focus-visible,.qrauf:focus-visible{outline:3px solid var(--hellbraun);outline-offset:3px}
 .qrauf{display:none;width:100%;min-height:52px;font-size:1rem}
 .qrfeld>div{overflow:hidden}.qr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;font-size:.9375rem}.qr svg{width:132px;height:132px;display:block;border-radius:8px}[data-theme=light] .qr svg{margin-left:-8px}
-.gabe small{font-size:.875rem;line-height:1.45}.kampagne{font-weight:600;justify-self:start;padding:8px 0}
-@media(max-width:760px){.qrbox{order:1}.gabe small,.kampagne{order:2}.qrauf{display:block}
+.hinweis span:first-child{flex:none}.gabe .hinweis{margin:0;display:flex;gap:10px;font-size:.9375rem;line-height:1.45;padding:12px 16px;border:1.5px solid var(--hellbraun);border-left-width:6px;border-radius:10px}[data-theme=dark] .hinweis,:root:not([data-theme=light]) .hinweis{background:#3F4F44}
+.kampagne{font-weight:600;justify-self:start;padding:8px 0}
+@media(max-width:760px){.qrbox{order:1}.kampagne{order:2}.qrauf{display:block}
 .qrfeld{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .42s var(--ease),opacity .42s var(--ease),visibility 0s .42s}
 .auf .qrfeld{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .42s var(--ease),opacity .42s var(--ease)}.qr{padding-top:16px}}
 @media(prefers-reduced-motion:reduce){.qrfeld,.auf .qrfeld{transition:none}}
-.spende{font-weight:600;background:var(--dunkelbraun);color:var(--creme);padding:12px 30px;min-height:52px}
+.spende{gap:10px;font-weight:600;background:var(--dunkelbraun);color:var(--creme);padding:12px 30px;min-height:52px}
 
 
 footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(14px,4.5vw,24px);padding:14px 14px 22px;border-top:1px solid var(--hellbraun);font-size:.875rem}
@@ -360,8 +361,8 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:4
         <div><dt>BIC</dt><dd>GENODEM1BFG</dd><button class="cp" type="button" data-v="GENODEM1BFG" aria-label="BIC kopieren">Kopieren</button></div>
         <div><dt>Verwendungszweck</dt><dd>Spende</dd><button class="cp" type="button" data-v="Spende" aria-label="Verwendungszweck kopieren">Kopieren</button></div>
       </dl>
-      <a class="knopf spende" href="https://paypal.me/kirchefuerlippstadt" target="_blank" rel="noopener">Mit PayPal spenden</a>
-      <small>Für eine Spendenbescheinigung gib bitte zusätzlich Name und Adresse im Verwendungszweck an.</small>
+      <p class="hinweis"><span aria-hidden="true">⚠️</span><span>Für eine <b>Spendenbescheinigung</b> bitte <b>Name und Adresse</b> im Verwendungszweck angeben.</span></p>
+      <a class="knopf spende" href="https://paypal.me/kirchefuerlippstadt" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/></svg>Mit PayPal spenden</a>
       <a class="kampagne" href="https://vision27.kirchefuerlippstadt.de/#spenden" target="_blank" rel="noopener">Zu unserer aktuellen Fundraising Kampagne</a>
     </div>
   </div>
