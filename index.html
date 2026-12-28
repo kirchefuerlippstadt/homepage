@@ -65,6 +65,8 @@ section{position:relative}
 /* Titelbild steht fest, die Seite schiebt sich darüber; lauf() im Skript blendet den Inhalt beim Scrollen aus */
 #start{position:sticky;top:0;z-index:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
 main>section:not(#start){z-index:1;background-color:var(--anthrazit)}main>section.hell:not(#start){background-color:var(--bg)}
+/* Eigene Ebene von Anfang an: sonst merkt Safari erst verspätet, dass der Abschnitt über dem feststehenden Titelbild liegt, und zeigt so lange das Foto. Nicht für Werte und Steps, dort steht das Foto fest. */
+main>.hell{will-change:transform}
 /* Hochkant: linker Teil des Fotos, etwas größer, damit das lachende Gesicht über dem Logo frei bleibt */
 #start .foto{inset:auto 0 0;height:111%;object-position:9.5% 50%}
 #start::after{content:"";position:absolute;inset:0;background:var(--anthrazit);opacity:.45}
