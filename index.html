@@ -65,8 +65,8 @@ section{position:relative}
 /* Titelbild steht fest, die Seite schiebt sich darüber; lauf() im Skript blendet den Inhalt beim Scrollen aus */
 #start{position:sticky;top:0;z-index:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
 main>section:not(#start){z-index:1;background-color:var(--anthrazit)}main>section.hell:not(#start){background-color:var(--bg)}
-/* Eigene Ebene von Anfang an: sonst merkt Safari erst verspätet, dass der Abschnitt über dem feststehenden Titelbild liegt, und zeigt so lange das Foto. Nicht für Werte und Steps, dort steht das Foto fest. */
-main>.hell{will-change:transform}
+/* Eigene Ebene von Anfang an: sonst merkt Safari erst verspätet, dass der Abschnitt über dem feststehenden Titelbild liegt, und zeigt so lange das Foto. Nicht für Werte, Gottesdienst und Steps, dort steht das Foto fest. */
+main>.hell:not(#gottesdienst),#gottesdienst h2,.info{will-change:transform;background-color:var(--bg)}
 /* Hochkant: linker Teil des Fotos, etwas größer, damit das lachende Gesicht über dem Logo frei bleibt */
 #start .foto{inset:auto 0 0;height:111%;object-position:9.5% 50%}
 #start::after{content:"";position:absolute;inset:0;background:var(--anthrazit);opacity:.45}
@@ -110,22 +110,23 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hellbraun);ou
 
 #gottesdienst{text-align:left}
 #gottesdienst h2{padding:30px 24px 34px}
-.haus{width:100%;aspect-ratio:4/3;object-fit:cover}
+.haus{position:relative;height:46vh;height:46svh}
 .info{padding:36px 24px 56px;display:grid;gap:30px}
-.karte img{width:100%}.karte figcaption{font-size:.8125rem;margin-top:6px}.karte{margin:0}
+.karte img{width:100%}.karte figcaption{font-size:.6875rem;margin-top:5px}.karte{margin:0}
 .leicht{font-weight:300}.leicht b{font-weight:300;display:block}
 
 #steps{min-height:min(100svh,170vw);display:grid;place-items:center;text-align:center;overflow:hidden}
-/* Fotos von Steps und Werte stehen fest im Bildschirm, der Abschnitt ist das Fenster darauf (clip-path, weil background-attachment auf iPhones nicht geht) */
-#steps,#werte{clip-path:inset(0)}
-#steps .foto,#werte .foto{position:fixed;inset:0 auto auto 0;width:100%;height:100vh;object-position:50% 40%}
-#werte .foto{object-position:50% 20%}
+/* Fotos von Steps, Werte und JUPP stehen fest im Bildschirm, der Abschnitt ist das Fenster darauf (clip-path, weil background-attachment auf iPhones nicht geht) */
+#steps,#werte,.haus{clip-path:inset(0)}
+#steps .foto,#werte .foto,.haus .foto{position:fixed;inset:0 auto auto 0;width:100%;height:100vh;object-position:50% 40%}
+#werte .foto{object-position:50% 20%}.haus .foto{object-position:55.5% 50%}
 #steps div{position:relative;padding:64px 24px}
 #steps p{font-weight:700;font-size:1.375rem;line-height:1.15;letter-spacing:-.02em;margin:34px 0 40px;text-shadow:0 0 14px var(--anthrazit)}
 .knopf{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:99px;transition:transform .25s}
 .knopf:hover{transform:scale(1.03)}.knopf:active{transform:scale(.98)}
-#gottesdienst .knopf{margin-top:26px}
+.paar{display:grid;gap:12px;margin-top:26px;width:max-content;max-width:100%}@media(min-width:1300px){.paar{grid-auto-flow:column}}
 #steps .knopf,#gottesdienst .knopf{background:var(--dunkelbraun);color:var(--creme);font-weight:600;min-height:56px;min-width:250px;padding:12px 32px}
+#gottesdienst .leer{background:none;color:var(--ink);border:1.5px solid var(--ac)}
 
 .vfoto{position:relative;overflow:hidden;aspect-ratio:1/1}.vfoto img{position:absolute;top:-6vw;left:0;width:100%}
 .gross{font-size:1.75rem;line-height:1.35;letter-spacing:-.02em;margin:30px 0 36px}
@@ -193,7 +194,7 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:4
   #start h1 img{width:min(calc(var(--u)*28.6),50vh)}
 
   #gottesdienst h2{padding:calc(var(--u)*1.8) 0 calc(var(--u)*5.6)}
-  .haus{aspect-ratio:1024/299}
+  .haus{height:max(38vw,300px)}
   .info{width:calc(var(--u)*70);margin:0 auto;padding:calc(var(--u)*2.4) 0 calc(var(--u)*4);grid-template-columns:calc(var(--u)*34.7) minmax(0,1fr);gap:calc(var(--u)*2.2) calc(var(--u)*2);font-size:max(15px,calc(var(--u)*1.95));line-height:1.4}
   .info>p{grid-column:1/-1;padding-left:calc(var(--u)*5.1)}
 
@@ -201,7 +202,7 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:4
   #steps .foto{object-position:50% 47.5%}
   #steps div{padding:40px}
   #steps p{font-size:calc(var(--u)*2.8);line-height:1.09;margin:calc(var(--u)*4.9) 0 calc(var(--u)*6.2)}
-  #gottesdienst .knopf{font-size:max(16px,calc(var(--u)*1.4))}
+  #gottesdienst .paar .knopf{font-size:max(16px,calc(var(--u)*1.4));min-width:0;padding:12px max(20px,calc(var(--u)*1.8));white-space:nowrap}
   #steps .knopf{min-width:calc(var(--u)*24);min-height:max(54px,calc(var(--u)*4.4));font-size:max(16px,calc(var(--u)*1.4))}
 
   #vision{display:grid;grid-template-columns:30.2% minmax(0,1fr);min-height:56.2vw}
@@ -295,7 +296,7 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:4
 
 <section id="gottesdienst" class="hell">
   <h2><span class="t t-jupp">Gottesdienste im JUPP</span></h2>
-  <img class="haus" src="img/jupp.webp" alt="Eingang des JUPP mit orangefarbenem Schriftzug über der Tür">
+  <div class="haus"><img class="foto" src="img/jupp.webp" alt="Eingang des JUPP mit orangefarbenem Schriftzug über der Tür" fetchpriority="low"></div>
   <div class="info">
     <p>Unsere Gottesdienste finden bis auf Weiteres im JUPP statt.<br>Wir nutzen den Saal im zweiten Obergeschoss.<br>⚠️ kein Fahrstuhl, Kinderwagenparkplatz im Erdgeschoss</p>
     <figure class="karte"><img src="img/karte.webp" width="660" height="457" alt="Karte: JUPP an der Görresstraße, Parkplätze an der Josefkirchstraße"><figcaption>© OpenStreetMap-Mitwirkende</figcaption></figure>
@@ -303,7 +304,7 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:4
       <p>Einlass 10:45<br>Beginn 11:00</p>
       <p>JUPP - kath. Pfarrheim St. Josef<br>Görresstraße 2, 59557 Lippstadt</p>
       <p>Parken bei:<br>Josefkirchstraße<br>59557 Lippstadt</p>
-      <a class="knopf" href="https://besuch.kirchefuerlippstadt.de/" target="_blank" rel="noopener">Erstbesuch planen</a>
+      <div class="paar"><a class="knopf" href="https://besuch.kirchefuerlippstadt.de/" target="_blank" rel="noopener">Erstbesuch planen</a><a class="knopf leer" href="https://www.google.com/maps/dir/?api=1&amp;destination=G%C3%B6rresstra%C3%9Fe%202%2C%2059557%20Lippstadt" target="_blank" rel="noopener" aria-label="Route anzeigen, öffnet Google Maps">Route anzeigen</a></div>
     </div>
   </div>
 </section>
@@ -429,7 +430,7 @@ document.querySelectorAll(".klapp details").forEach(d=>{
   const opt={duration:420,easing:"cubic-bezier(.3,.8,.3,1)",fill:"both",direction:auf?"normal":"reverse",composite:"add"};
   if(!auf)opt.easing="cubic-bezier(.7,0,.7,.2)";
   // Ein transform würde ein feststehendes Foto im Abschnitt mitreißen, dann stattdessen top bewegen
-  const unten=nach(ab),fest=unten.some(e=>e.matches("#werte,#steps"));
+  const unten=nach(ab),fest=unten.some(e=>e.matches("#werte,#gottesdienst,#steps"));
   const schieb=(e,y)=>e.animate({transform:[`translateY(${-y}px)`,"translateY(0)"]},opt);
   an=[c.animate({clipPath:["inset(0 0 100% 0)","inset(0)"],opacity:[0,1]},{...opt,composite:"replace"}),...nach(d).map(e=>schieb(e,dh)),...(ds?unten.map(e=>e.animate(fest?{top:[-ds+"px","0px"]}:{transform:[`translateY(${-ds}px)`,"translateY(0)"]},opt)):[])];
   an[0].onfinish=()=>{if(!auf)d.open=false;d.classList.remove("zu");an.forEach(a=>a.cancel());an=null};
